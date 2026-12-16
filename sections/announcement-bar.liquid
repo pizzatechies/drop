@@ -1,0 +1,113 @@
+{%- if section.blocks.size > 0 -%}
+  <div
+    class="announcement-bar"
+    style="--announcement-bg: {{ section.settings.color_background }}; --announcement-text: {{ section.settings.color_text }};"
+    role="region"
+    aria-label="{{ 'sections.announcement.label' | t }}"
+  >
+    <announcement-slider
+      class="announcement-bar__inner page-width"
+      data-speed="{{ section.settings.speed }}"
+    >
+      {%- for block in section.blocks -%}
+        <div
+          class="announcement-bar__message{% if forloop.first %} is-active{% endif %}"
+          {% unless forloop.first %}
+            aria-hidden="true"
+          {% endunless %}
+          {{ block.shopify_attributes }}
+        >
+          {%- if block.settings.icon != 'none' -%}
+            {% render 'icon', name: block.settings.icon, size: 16 %}
+          {%- endif -%}
+          {%- if block.settings.link != blank -%}
+            <a href="{{ block.settings.link }}">{{ block.settings.text }}</a>
+          {%- else -%}
+            <span>{{ block.settings.text }}</span>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </announcement-slider>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "class": "section-announcement",
+  "max_blocks": 6,
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "color",
+      "id": "color_background",
+      "label": "Background",
+      "default": "#111827"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Change message every",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 5
+    }
+  ],
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "Announcement",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "Free shipping on orders over $50"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "truck", "label": "Truck" },
+            { "value": "package", "label": "Package" },
+            { "value": "return", "label": "Returns" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "tag", "label": "Tag" },
+            { "value": "gift", "label": "Gift" },
+            { "value": "zap", "label": "Lightning" },
+            { "value": "star", "label": "Star" }
+          ],
+          "default": "truck"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement bar",
+      "blocks": [
+        {
+          "type": "announcement"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

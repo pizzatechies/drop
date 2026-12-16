@@ -1,0 +1,50 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement-1": {
+          "type": "announcement",
+          "settings": {
+            "text": "Free shipping on orders over $50",
+            "link": "",
+            "icon": "truck"
+          }
+        },
+        "announcement-2": {
+          "type": "announcement",
+          "settings": {
+            "text": "30-day money-back guarantee",
+            "link": "",
+            "icon": "shield"
+          }
+        },
+        "announcement-3": {
+          "type": "announcement",
+          "settings": {
+            "text": "Every order ships with tracking",
+            "link": "",
+            "icon": "package"
+          }
+        }
+      },
+      "block_order": ["announcement-1", "announcement-2", "announcement-3"],
+      "settings": {
+        "color_background": "#111827",
+        "color_text": "#ffffff",
+        "speed": 5
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu": "main-menu",
+        "logo_width": 120,
+        "sticky": true
+      }
+    }
+  },
+  "order": ["announcement-bar", "header"]
+}

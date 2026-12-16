@@ -1,0 +1,82 @@
+<section class="section main-cart" style="--pt: 32px; --pb: 64px;">
+  <div class="page-width">
+    <h1 class="h1 page-title">{{ 'cart.title' | t }}</h1>
+
+    {%- if cart.item_count > 0 -%}
+      <cart-form class="cart">
+        <form action="{{ routes.cart_url }}" method="post" id="CartForm" class="cart__grid" novalidate>
+          <div class="cart__items">
+            {% render 'free-shipping-bar' %}
+            {% render 'cart-line-items', context: 'page' %}
+            <noscript>
+              <button type="submit" name="update" class="button button--outline button--small">{{ 'cart.update' | t }}</button>
+            </noscript>
+          </div>
+
+          <aside class="cart__summary">
+            <h2 class="h3">{{ 'cart.summary' | t }}</h2>
+
+            {%- for discount_application in cart.cart_level_discount_applications -%}
+              <div class="cart-totals__row cart-totals__row--discount">
+                <span>{% render 'icon', name: 'tag', size: 14 %} {{ discount_application.title | escape }}</span>
+                <span>-{{ discount_application.total_allocated_amount | money }}</span>
+              </div>
+            {%- endfor -%}
+
+            <div class="cart-totals__row cart-totals__row--total">
+              <span>{{ 'cart.subtotal' | t }}</span>
+              <span>{{ cart.total_price | money_with_currency }}</span>
+            </div>
+            <p class="cart-totals__note">{{ 'cart.taxes_and_shipping' | t }}</p>
+
+            {%- if settings.cart_show_note -%}
+              <div class="field cart__note">
+                <label for="CartNote" class="field__label">{{ 'cart.note' | t }}</label>
+                <textarea id="CartNote" name="note" class="field__input" rows="3">{{ cart.note }}</textarea>
+              </div>
+            {%- endif -%}
+
+            <button type="submit" name="checkout" class="button button--full button--large">
+              {% render 'icon', name: 'lock', size: 18 %}
+              {{ 'cart.checkout' | t }}
+            </button>
+
+            {%- if additional_checkout_buttons and section.settings.show_dynamic_checkout -%}
+              <div class="cart__dynamic-checkout">{{ content_for_additional_checkout_buttons }}</div>
+            {%- endif -%}
+
+            <ul class="cart__assurances" role="list">
+              <li>{% render 'icon', name: 'shield', size: 18 %} {{ 'cart.assurance.secure' | t }}</li>
+              <li>{% render 'icon', name: 'package', size: 18 %} {{ 'cart.assurance.tracking' | t }}</li>
+              <li>{% render 'icon', name: 'return', size: 18 %} {{ 'cart.assurance.returns' | t }}</li>
+            </ul>
+
+            {% render 'payment-icons' %}
+          </aside>
+        </form>
+      </cart-form>
+    {%- else -%}
+      <div class="empty-state">
+        {% render 'icon', name: 'cart', size: 48 %}
+        <p class="h3">{{ 'cart.empty' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="button">{{ 'cart.continue_shopping' | t }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "tag": "div",
+  "class": "section-main-cart",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_dynamic_checkout",
+      "label": "Show dynamic checkout buttons",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,117 @@
+{%- comment -%}
+  Order tracking for dropshipping stores. Shoppers enter a carrier tracking
+  number and are sent to the lookup URL from Theme settings > Shipping &
+  delivery (17TRACK by default). Tracking apps such as AfterShip, Parcel
+  Panel or 17TRACK can also be added here as app blocks.
+{%- endcomment -%}
+<section class="section order-tracking" style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width page-width--narrow">
+    <div class="order-tracking__card">
+      <span class="order-tracking__icon">{% render 'icon', name: 'map-pin', size: 28 %}</span>
+      {%- if section.settings.heading != blank -%}
+        <h2 class="section__heading h2">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="section__subheading rte">{{ section.settings.text }}</div>
+      {%- endif -%}
+
+      {%- if section.settings.show_form -%}
+        <track-order-form data-url-template="{{ settings.tracking_url_template | escape }}">
+          <form class="order-tracking__form" novalidate>
+            <label for="TrackingNumber-{{ section.id }}" class="field__label">{{ 'sections.order_tracking.label' | t }}</label>
+            <div class="newsletter-form__field">
+              <input
+                id="TrackingNumber-{{ section.id }}"
+                class="field__input"
+                type="text"
+                name="tracking_number"
+                placeholder="{{ 'sections.order_tracking.placeholder' | t }}"
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                required
+              >
+              <button type="submit" class="button">{{ 'sections.order_tracking.submit' | t }}</button>
+            </div>
+            <p class="form-error" role="alert" hidden data-tracking-error>{{ 'sections.order_tracking.error' | t }}</p>
+          </form>
+        </track-order-form>
+      {%- endif -%}
+
+      {%- for block in section.blocks -%}
+        <div class="order-tracking__app" {{ block.shopify_attributes }}>
+          {% render block %}
+        </div>
+      {%- endfor -%}
+
+      {%- if section.settings.help_text != blank -%}
+        <div class="order-tracking__help rte">{{ section.settings.help_text }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Order tracking",
+  "tag": "div",
+  "class": "section-order-tracking",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Track your order"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Enter the tracking number from your shipping confirmation email to see where your package is.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_form",
+      "label": "Show tracking number form",
+      "info": "Turn off if you use a tracking app block instead. Change the lookup site in Theme settings > Shipping & delivery.",
+      "default": true
+    },
+    {
+      "type": "richtext",
+      "id": "help_text",
+      "label": "Help text",
+      "default": "<p>Tracking can take 2–3 business days to update after your order ships. Can't find your tracking number? <a href=\"/pages/contact\">Contact us</a> with your order number.</p>"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Order tracking"
+    }
+  ]
+}
+{% endschema %}

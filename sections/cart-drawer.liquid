@@ -1,0 +1,12 @@
+{%- comment -%}
+  Rendered only through the Section Rendering API (?sections=cart-drawer)
+  so theme.js can refresh the drawer after cart changes.
+{%- endcomment -%}
+{% render 'cart-drawer' %}
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,59 @@
+<section class="section main-blog" style="--pt: 32px; --pb: 64px;">
+  <div class="page-width">
+    <h1 class="h1 page-title">{{ blog.title | escape }}</h1>
+
+    {%- paginate blog.articles by 9 -%}
+      <ul class="article-grid" role="list">
+        {%- for article in blog.articles -%}
+          <li>
+            <a href="{{ article.url }}" class="article-card">
+              <div class="article-card__media ratio ratio--landscape">
+                {%- if article.image -%}
+                  {{
+                    article.image
+                    | image_url: width: 900
+                    | image_tag: loading: 'lazy', widths: '400,600,900', sizes: '(min-width: 990px) 33vw, 100vw'
+                  }}
+                {%- else -%}
+                  {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                {%- endif -%}
+              </div>
+              <div class="article-card__info">
+                {%- if section.settings.show_date -%}
+                  <time class="article-card__date" datetime="{{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' }}">
+                    {{- article.published_at | time_tag: format: 'date' -}}
+                  </time>
+                {%- endif -%}
+                <h2 class="article-card__title">{{ article.title | escape }}</h2>
+                <p class="article-card__excerpt">
+                  {%- if article.excerpt != blank -%}
+                    {{ article.excerpt | strip_html | truncatewords: 26 }}
+                  {%- else -%}
+                    {{ article.content | strip_html | truncatewords: 26 }}
+                  {%- endif -%}
+                </p>
+              </div>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blog posts",
+  "tag": "div",
+  "class": "section-main-blog",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show date",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

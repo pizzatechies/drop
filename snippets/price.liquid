@@ -1,0 +1,62 @@
+{%- comment -%}
+  Renders a price, compare-at price and optional savings badge.
+
+  Accepts:
+  - product: {Object} Product
+  - use_variant: {Boolean} Use the selected or first available variant instead of the product price range
+  - show_savings: {Boolean} Show a "Save X" badge when on sale
+  - class: {String} Optional extra class
+
+  Usage:
+  {% render 'price', product: product, use_variant: true, show_savings: true %}
+{%- endcomment -%}
+{%- liquid
+  if use_variant
+    assign target = product.selected_or_first_available_variant
+  else
+    assign target = product
+  endif
+
+  assign price = target.price | default: 0
+  assign compare_at_price = target.compare_at_price | default: 0
+  assign available = target.available | default: false
+
+  assign show_from = false
+  unless use_variant
+    if product.price_varies
+      assign show_from = true
+    endif
+  endunless
+
+  assign on_sale = false
+  if compare_at_price > price
+    assign on_sale = true
+    assign savings_amount = compare_at_price | minus: price
+    assign savings_percent = savings_amount | times: 100.0 | divided_by: compare_at_price | round
+  endif
+-%}
+<div
+  class="price{% if on_sale %} price--on-sale{% endif %}{% unless available %} price--sold-out{% endunless %}{% if class %} {{ class }}{% endif %}"
+  data-price-wrapper
+>
+  <span class="visually-hidden">{% if on_sale %}{{ 'products.product.sale_price' | t }}{% else %}{{ 'products.product.regular_price' | t }}{% endif %}</span>
+  <span class="price__current" data-price>
+    {%- if show_from -%}
+      {%- assign price_min = product.price_min | money -%}
+      {{- 'products.product.price_from_html' | t: price: price_min -}}
+    {%- else -%}
+      {{- price | money -}}
+    {%- endif -%}
+  </span>
+  <span class="visually-hidden">{{ 'products.product.regular_price' | t }}</span>
+  <s class="price__compare" data-compare-price{% unless on_sale %} hidden{% endunless %}>
+    {%- if on_sale %}{{ compare_at_price | money }}{% endif -%}
+  </s>
+  {%- if show_savings -%}
+    <span class="badge badge--sale price__savings" data-savings{% unless on_sale %} hidden{% endunless %}>
+      {%- if on_sale -%}
+        {{- 'products.product.save_percent' | t: percent: savings_percent -}}
+      {%- endif -%}
+    </span>
+  {%- endif -%}
+</div>

@@ -1,0 +1,48 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "text": {
+          "type": "text",
+          "settings": {
+            "heading": "About us",
+            "text": "<p>We search the world for clever, useful products and ship them straight to your door, with tracking on every order.</p>",
+            "show_social": true
+          }
+        },
+        "menu-shop": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Shop",
+            "menu": "main-menu"
+          }
+        },
+        "menu-help": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Help",
+            "menu": "footer"
+          }
+        },
+        "newsletter": {
+          "type": "newsletter",
+          "settings": {
+            "heading": "Get 10% off your first order",
+            "text": "<p>Join our list for exclusive deals and new arrivals.</p>"
+          }
+        }
+      },
+      "block_order": ["text", "menu-shop", "menu-help", "newsletter"],
+      "settings": {
+        "show_payment_icons": true,
+        "show_country_selector": true,
+        "show_language_selector": true,
+        "show_powered_by": false
+      }
+    }
+  },
+  "order": ["footer"]
+}

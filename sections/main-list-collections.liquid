@@ -1,0 +1,75 @@
+<section class="section main-list-collections" style="--pt: 32px; --pb: 56px;">
+  <div class="page-width">
+    <h1 class="h1 page-title">{{ section.settings.title | escape }}</h1>
+
+    {%- paginate collections by 24 -%}
+      <ul class="collection-grid collection-grid--{{ section.settings.columns_desktop }}" role="list">
+        {%- for collection in collections -%}
+          {%- liquid
+            assign placeholder_index = forloop.index | modulo: 6 | plus: 1
+            assign placeholder_name = 'collection-' | append: placeholder_index
+          -%}
+          <li class="collection-tile">
+            <a href="{{ collection.url }}" class="collection-tile__link">
+              <div class="collection-tile__media ratio ratio--{{ section.settings.image_ratio }}">
+                {%- if collection.featured_image -%}
+                  {{
+                    collection.featured_image
+                    | image_url: width: 1000
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '300,450,600,800,1000',
+                      sizes: '(min-width: 990px) 33vw, 50vw'
+                  }}
+                {%- else -%}
+                  {{ placeholder_name | placeholder_svg_tag: 'placeholder-svg' }}
+                {%- endif -%}
+              </div>
+              <div class="collection-tile__info">
+                <h2 class="collection-tile__title">{{ collection.title | escape }}</h2>
+                <span class="collection-tile__count">{{ 'collections.product_count' | t: count: collection.products_count }}</span>
+              </div>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections list page",
+  "tag": "div",
+  "class": "section-main-list-collections",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Collections"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image ratio",
+      "options": [
+        { "value": "square", "label": "Square" },
+        { "value": "portrait", "label": "Portrait" },
+        { "value": "landscape", "label": "Landscape" }
+      ],
+      "default": "square"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns on desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    }
+  ]
+}
+{% endschema %}

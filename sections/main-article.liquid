@@ -1,0 +1,56 @@
+<article class="section main-article" style="--pt: 32px; --pb: 64px;">
+  <div class="page-width page-width--narrow">
+    <a href="{{ blog.url }}" class="link link--back">
+      {% render 'icon', name: 'chevron-left', size: 16 %}
+      {{ 'blogs.article.back' | t: title: blog.title }}
+    </a>
+
+    <header class="article__header">
+      <h1 class="h1">{{ article.title | escape }}</h1>
+      <p class="article__meta">
+        {{- article.published_at | time_tag: format: 'date' -}}
+        {%- if section.settings.show_author %} &middot; {{ article.author | escape }}{% endif -%}
+      </p>
+    </header>
+
+    {%- if article.image -%}
+      <div class="article__image">
+        {{
+          article.image
+          | image_url: width: 1600
+          | image_tag: loading: 'eager', fetchpriority: 'high', widths: '600,900,1200,1600', sizes: '(min-width: 990px) 760px, 100vw'
+        }}
+      </div>
+    {%- endif -%}
+
+    <div class="article__content rte">{{ article.content }}</div>
+
+    {%- if article.tags.size > 0 -%}
+      <ul class="article__tags" role="list">
+        {%- for tag in article.tags -%}
+          <li><a href="{{ blog.url }}/tagged/{{ tag | handle }}" class="pill">{{ tag | escape }}</a></li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</article>
+
+<script type="application/ld+json">
+  {{ article | structured_data }}
+</script>
+
+{% schema %}
+{
+  "name": "Blog post",
+  "tag": "div",
+  "class": "section-main-article",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "Show author",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

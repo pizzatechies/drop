@@ -1,0 +1,124 @@
+<section
+  class="section main-collection"
+  style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="page-width">
+    <header class="collection-hero{% if section.settings.show_image and collection.image %} collection-hero--image{% endif %}">
+      {%- if section.settings.show_image and collection.image -%}
+        <div class="collection-hero__media">
+          {{
+            collection.image
+            | image_url: width: 2400
+            | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '750,1100,1500,2000,2400'
+          }}
+        </div>
+      {%- endif -%}
+      <div class="collection-hero__text">
+        <h1 class="collection-hero__title h1">{{ collection.title | escape }}</h1>
+        {%- if section.settings.show_description and collection.description != blank -%}
+          <div class="collection-hero__description rte">{{ collection.description }}</div>
+        {%- endif -%}
+      </div>
+    </header>
+
+    {%- paginate collection.products by section.settings.products_per_page -%}
+      {%- if section.settings.enable_filtering -%}
+        {% render 'facets', results: collection, url: collection.url, count: collection.products_count %}
+      {%- endif -%}
+
+      {%- if collection.products.size > 0 -%}
+        <ul class="product-grid product-grid--{{ section.settings.columns_desktop }}" role="list">
+          {%- for product in collection.products -%}
+            {%- liquid
+              assign eager = false
+              if forloop.index <= 4
+                assign eager = true
+              endif
+            -%}
+            <li class="product-grid__item">
+              {% render 'product-card', product: product, eager: eager %}
+            </li>
+          {%- endfor -%}
+        </ul>
+        {% render 'pagination', paginate: paginate %}
+      {%- else -%}
+        <div class="empty-state">
+          {%- if collection.all_products_count > 0 -%}
+            <p>{{ 'collections.empty_filtered' | t }}</p>
+            <a href="{{ collection.url }}" class="button button--outline">{{ 'collections.filters.clear_all' | t }}</a>
+          {%- else -%}
+            <p>{{ 'collections.empty' | t }}</p>
+            <a href="{{ routes.all_products_collection_url }}" class="button">{{ 'cart.continue_shopping' | t }}</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product grid",
+  "tag": "div",
+  "class": "section-main-collection",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show collection image",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show collection description",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "Enable filtering and sorting",
+      "info": "Customize filters with the Search & Discovery app.",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns on desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    }
+  ]
+}
+{% endschema %}
