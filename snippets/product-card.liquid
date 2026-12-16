@@ -1,0 +1,118 @@
+{%- comment -%}
+  Renders a product card.
+
+  Accepts:
+  - product: {Object} Product
+  - sizes: {String} Optional image sizes attribute
+  - eager: {Boolean} Load the image eagerly (use for above-the-fold cards)
+
+  Usage:
+  {% render 'product-card', product: product %}
+{%- endcomment -%}
+{%- liquid
+  assign image_sizes = sizes | default: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw'
+  assign loading = 'lazy'
+  if eager
+    assign loading = 'eager'
+  endif
+
+  assign media_style = ''
+  if settings.card_image_ratio == 'natural' and product.featured_media
+    assign media_style = 'aspect-ratio: ' | append: product.featured_media.aspect_ratio
+  endif
+
+  assign on_sale = false
+  if product.compare_at_price > product.price
+    assign on_sale = true
+    assign savings_amount = product.compare_at_price | minus: product.price
+    assign savings_percent = savings_amount | times: 100.0 | divided_by: product.compare_at_price | round
+  endif
+
+  assign secondary_media = nil
+  if settings.card_show_secondary_image and product.media.size > 1
+    assign secondary_media = product.media[1]
+  endif
+-%}
+<div class="card{% if secondary_media %} card--has-secondary{% endif %}">
+  <a
+    href="{{ product.url }}"
+    class="card__media ratio ratio--{{ settings.card_image_ratio }}"
+    {% if media_style != blank %}
+      style="{{ media_style }}"
+    {% endif %}
+    tabindex="-1"
+    aria-hidden="true"
+  >
+    {%- if product.featured_media -%}
+      {{
+        product.featured_media
+        | image_url: width: 1000
+        | image_tag:
+          loading: loading,
+          widths: '240,360,480,600,800,1000',
+          sizes: image_sizes,
+          class: 'card__image'
+      }}
+      {%- if secondary_media -%}
+        {{
+          secondary_media
+          | image_url: width: 1000
+          | image_tag:
+            loading: 'lazy',
+            widths: '240,360,480,600,800,1000',
+            sizes: image_sizes,
+            class: 'card__image card__image--secondary',
+            alt: ''
+        }}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg card__image' }}
+    {%- endif -%}
+
+    <div class="card__badges">
+      {%- if product.available == false -%}
+        <span class="badge badge--muted">{{ 'products.product.sold_out' | t }}</span>
+      {%- elsif on_sale -%}
+        {%- case settings.card_sale_badge -%}
+          {%- when 'percent' -%}
+            <span class="badge badge--sale">{{ 'products.product.save_percent' | t: percent: savings_percent }}</span>
+          {%- when 'amount' -%}
+            {%- assign savings_money = savings_amount | money_without_trailing_zeros -%}
+            <span class="badge badge--sale">{{ 'products.product.save_amount' | t: amount: savings_money }}</span>
+          {%- when 'text' -%}
+            <span class="badge badge--sale">{{ 'products.product.on_sale' | t }}</span>
+        {%- endcase -%}
+      {%- endif -%}
+    </div>
+  </a>
+
+  <div class="card__info">
+    {%- if settings.card_show_vendor -%}
+      <p class="card__vendor">{{ product.vendor | escape }}</p>
+    {%- endif -%}
+    <h3 class="card__title">
+      <a href="{{ product.url }}" class="card__link">{{ product.title | escape }}</a>
+    </h3>
+    {% render 'price', product: product %}
+
+    {%- if settings.card_show_quick_add and product.available -%}
+      <div class="card__actions">
+        {%- if product.has_only_default_variant -%}
+          <product-form>
+            {%- form 'product', product, novalidate: 'novalidate', class: 'card__form' -%}
+              <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+              <button type="submit" name="add" class="button button--secondary button--small button--full">
+                <span>{{ 'products.product.add_to_cart' | t }}</span>
+              </button>
+              <p class="form-error" role="alert" hidden data-form-error></p>
+            {%- endform -%}
+          </product-form>
+        {%- else -%}
+          <a href="{{ product.url }}" class="button button--secondary button--small button--full">
+            {{- 'products.product.choose_options' | t -}}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>

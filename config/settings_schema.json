@@ -1,0 +1,326 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Drop",
+    "theme_version": "1.0.0",
+    "theme_author": "Drop",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Background",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "color_foreground",
+        "label": "Text",
+        "default": "#14161a"
+      },
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Buttons",
+        "default": "#111827"
+      },
+      {
+        "type": "color",
+        "id": "color_primary_text",
+        "label": "Button text",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Accent",
+        "info": "Used for sale badges, savings and highlights.",
+        "default": "#e11d48"
+      },
+      {
+        "type": "color",
+        "id": "color_success",
+        "label": "Success",
+        "info": "Used for stock, delivery and free-shipping messages.",
+        "default": "#15803d"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Secondary background",
+        "info": "Used for cards, footer and alternating sections.",
+        "default": "#f5f5f4"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "type_header_font",
+        "label": "Headings",
+        "default": "dm_sans_n7"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "label": "Body",
+        "default": "inter_n4"
+      },
+      {
+        "type": "range",
+        "id": "type_body_scale",
+        "label": "Body text size",
+        "min": 90,
+        "max": 120,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "Page width",
+        "min": 1000,
+        "max": 1600,
+        "step": 20,
+        "unit": "px",
+        "default": 1280
+      },
+      {
+        "type": "range",
+        "id": "corner_radius",
+        "label": "Corner radius",
+        "min": 0,
+        "max": 24,
+        "step": 2,
+        "unit": "px",
+        "default": 10
+      },
+      {
+        "type": "select",
+        "id": "button_style",
+        "label": "Button shape",
+        "options": [
+          { "value": "rounded", "label": "Rounded" },
+          { "value": "pill", "label": "Pill" },
+          { "value": "square", "label": "Square" }
+        ],
+        "default": "pill"
+      }
+    ]
+  },
+  {
+    "name": "Product cards",
+    "settings": [
+      {
+        "type": "select",
+        "id": "card_image_ratio",
+        "label": "Image ratio",
+        "options": [
+          { "value": "square", "label": "Square" },
+          { "value": "portrait", "label": "Portrait" },
+          { "value": "natural", "label": "Natural" }
+        ],
+        "default": "square"
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_secondary_image",
+        "label": "Show second image on hover",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_vendor",
+        "label": "Show vendor",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_quick_add",
+        "label": "Show quick add button",
+        "info": "Shown for products without variants. Products with options link to the product page.",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "card_sale_badge",
+        "label": "Sale badge",
+        "options": [
+          { "value": "percent", "label": "Percent off" },
+          { "value": "amount", "label": "Amount off" },
+          { "value": "text", "label": "\"Sale\"" },
+          { "value": "none", "label": "Hidden" }
+        ],
+        "default": "percent"
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Cart type",
+        "options": [
+          { "value": "drawer", "label": "Drawer" },
+          { "value": "page", "label": "Page" }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_show_note",
+        "label": "Enable order notes",
+        "default": false
+      },
+      {
+        "type": "header",
+        "content": "Free shipping bar"
+      },
+      {
+        "type": "paragraph",
+        "content": "Shows shoppers how much more to spend for free shipping. Set the same threshold in Settings > Shipping and delivery. The bar is hidden when a shopper browses in a currency other than your store currency."
+      },
+      {
+        "type": "checkbox",
+        "id": "free_shipping_bar",
+        "label": "Show free shipping bar",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping threshold",
+        "info": "In your store currency, without symbols. Example: 50",
+        "default": 50
+      }
+    ]
+  },
+  {
+    "name": "Shipping & delivery",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Used for the estimated delivery date on product pages. Override per product with the number metafields custom.delivery_days_min and custom.delivery_days_max (total business days)."
+      },
+      {
+        "type": "range",
+        "id": "processing_days_min",
+        "label": "Order processing time (min business days)",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "default": 1
+      },
+      {
+        "type": "range",
+        "id": "processing_days_max",
+        "label": "Order processing time (max business days)",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "default": 3
+      },
+      {
+        "type": "range",
+        "id": "shipping_days_min",
+        "label": "Shipping time (min business days)",
+        "min": 1,
+        "max": 40,
+        "step": 1,
+        "default": 5
+      },
+      {
+        "type": "range",
+        "id": "shipping_days_max",
+        "label": "Shipping time (max business days)",
+        "min": 1,
+        "max": 40,
+        "step": 1,
+        "default": 10
+      },
+      {
+        "type": "checkbox",
+        "id": "skip_weekends",
+        "label": "Skip weekends",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Order tracking"
+      },
+      {
+        "type": "text",
+        "id": "tracking_url_template",
+        "label": "Tracking lookup URL",
+        "info": "Used by the Order tracking section. {tracking_number} is replaced with the shopper's number.",
+        "default": "https://t.17track.net/en#nums={tracking_number}"
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram_link",
+        "label": "Instagram",
+        "info": "https://instagram.com/yourstore"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok_link",
+        "label": "TikTok",
+        "info": "https://tiktok.com/@yourstore"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook_link",
+        "label": "Facebook",
+        "info": "https://facebook.com/yourstore"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube_link",
+        "label": "YouTube",
+        "info": "https://youtube.com/@yourstore"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest_link",
+        "label": "Pinterest",
+        "info": "https://pinterest.com/yourstore"
+      },
+      {
+        "type": "text",
+        "id": "social_x_link",
+        "label": "X",
+        "info": "https://x.com/yourstore"
+      }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon image",
+        "info": "Will be scaled down to 32 x 32px"
+      }
+    ]
+  }
+]

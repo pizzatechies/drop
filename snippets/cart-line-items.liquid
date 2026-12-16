@@ -1,0 +1,95 @@
+{%- comment -%}
+  Renders cart line items. Shared by the cart drawer and cart page.
+
+  Accepts:
+  - context: {String} 'drawer' or 'page'
+{%- endcomment -%}
+<ul class="cart-lines" role="list">
+  {%- for item in cart.items -%}
+    <li class="cart-line" data-line="{{ forloop.index }}" data-key="{{ item.key }}">
+      <a href="{{ item.url }}" class="cart-line__media" tabindex="-1" aria-hidden="true">
+        {%- if item.image -%}
+          {{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120,240', sizes: '120px', alt: '' }}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+      </a>
+
+      <div class="cart-line__details">
+        <a href="{{ item.url }}" class="cart-line__title">{{ item.product.title | escape }}</a>
+
+        {%- unless item.product.has_only_default_variant -%}
+          <p class="cart-line__meta">{{ item.variant.title | escape }}</p>
+        {%- endunless -%}
+
+        {%- for property in item.properties -%}
+          {%- assign first_char = property.first | slice: 0 -%}
+          {%- if property.last != blank and first_char != '_' -%}
+            <p class="cart-line__meta">
+              {{ property.first | escape }}:
+              {% if property.last contains '/uploads/' -%}
+                <a href="{{ property.last }}" target="_blank" rel="noopener">{{ property.last | split: '/' | last | escape }}</a>
+              {%- else -%}
+                {{ property.last | escape }}
+              {%- endif %}
+            </p>
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if item.selling_plan_allocation -%}
+          <p class="cart-line__meta">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
+        {%- endif -%}
+
+        {%- for discount in item.line_level_discount_allocations -%}
+          <p class="cart-line__discount">
+            {% render 'icon', name: 'tag', size: 14 %}
+            {{ discount.discount_application.title | escape }} (-{{ discount.amount | money }})
+          </p>
+        {%- endfor -%}
+
+        <div class="cart-line__controls">
+          <quantity-input class="quantity quantity--small">
+            <button type="button" class="quantity__button" name="minus" aria-label="{{ 'products.product.quantity.decrease' | t: product: item.product.title | escape }}">
+              {% render 'icon', name: 'minus', size: 16 %}
+            </button>
+            <input
+              class="quantity__input"
+              type="number"
+              {% if context == 'page' %}
+                name="updates[]"
+              {% endif %}
+              id="Quantity-{{ context }}-{{ forloop.index }}"
+              value="{{ item.quantity }}"
+              min="0"
+              step="{{ item.variant.quantity_rule.increment | default: 1 }}"
+              {% if item.variant.quantity_rule.max != null %}
+                max="{{ item.variant.quantity_rule.max }}"
+              {% endif %}
+              data-line="{{ forloop.index }}"
+              aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title | escape }}"
+            >
+            <button type="button" class="quantity__button" name="plus" aria-label="{{ 'products.product.quantity.increase' | t: product: item.product.title | escape }}">
+              {% render 'icon', name: 'plus', size: 16 %}
+            </button>
+          </quantity-input>
+
+          <a
+            href="{{ item.url_to_remove }}"
+            class="cart-line__remove"
+            data-remove-line="{{ forloop.index }}"
+            aria-label="{{ 'cart.remove_title' | t: title: item.title | escape }}"
+          >
+            {% render 'icon', name: 'trash', size: 18 %}
+          </a>
+        </div>
+      </div>
+
+      <div class="cart-line__price">
+        {%- if item.original_line_price != item.final_line_price -%}
+          <s class="cart-line__compare">{{ item.original_line_price | money }}</s>
+        {%- endif -%}
+        <span>{{ item.final_line_price | money }}</span>
+      </div>
+    </li>
+  {%- endfor -%}
+</ul>

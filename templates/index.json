@@ -1,0 +1,147 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "overlay_opacity": 35,
+        "height": "large",
+        "content_position": "left",
+        "text_color": "light",
+        "eyebrow": "New season, new finds",
+        "heading": "Products you'll love, delivered to your door",
+        "text": "<p>Trending essentials at honest prices. Free shipping over $50 and a 30-day money-back guarantee.</p>",
+        "button_label": "Shop best sellers",
+        "button_link": "shopify://collections/all",
+        "button_label_2": "",
+        "button_link_2": "",
+        "show_rating": false,
+        "rating_text": "Rated 4.8/5 by our customers"
+      }
+    },
+    "trust": {
+      "type": "trust-badges",
+      "blocks": {
+        "badge-1": { "type": "badge", "settings": { "icon": "truck", "title": "Free shipping", "text": "On all orders over $50" } },
+        "badge-2": { "type": "badge", "settings": { "icon": "return", "title": "30-day returns", "text": "Not happy? Get your money back" } },
+        "badge-3": { "type": "badge", "settings": { "icon": "lock", "title": "Secure checkout", "text": "Encrypted payments by Shopify" } },
+        "badge-4": { "type": "badge", "settings": { "icon": "support", "title": "Real support", "text": "We reply within 24 hours" } }
+      },
+      "block_order": ["badge-1", "badge-2", "badge-3", "badge-4"],
+      "settings": {
+        "heading": "",
+        "background": "surface",
+        "padding_top": 32,
+        "padding_bottom": 32
+      }
+    },
+    "best-sellers": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Best sellers",
+        "text": "",
+        "collection": "all",
+        "products_to_show": 8,
+        "columns_desktop": 4,
+        "mobile_slider": true,
+        "show_view_all": true,
+        "background": "default",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "countdown": {
+      "type": "countdown-banner",
+      "disabled": true,
+      "settings": {
+        "end_date": "2027-01-31 23:59",
+        "heading": "Winter sale: up to 40% off",
+        "text": "Prices go back up when the timer hits zero.",
+        "button_label": "Shop the sale",
+        "button_link": "shopify://collections/all",
+        "color_background": "#e11d48",
+        "color_text": "#ffffff"
+      }
+    },
+    "categories": {
+      "type": "collection-list",
+      "blocks": {
+        "collection-1": { "type": "collection", "settings": { "collection": "", "title": "Category one" } },
+        "collection-2": { "type": "collection", "settings": { "collection": "", "title": "Category two" } },
+        "collection-3": { "type": "collection", "settings": { "collection": "", "title": "Category three" } }
+      },
+      "block_order": ["collection-1", "collection-2", "collection-3"],
+      "settings": {
+        "heading": "Shop by category",
+        "columns_desktop": 3,
+        "image_ratio": "portrait",
+        "background": "default",
+        "padding_top": 24,
+        "padding_bottom": 56
+      }
+    },
+    "why-us": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading": { "type": "heading", "settings": { "heading": "Why shoppers choose us" } },
+        "text": { "type": "text", "settings": { "text": "<p>We test every product before it goes in the store and work only with suppliers who ship reliably. If something isn't right, our support team will make it right.</p>" } },
+        "bullet-1": { "type": "bullet", "settings": { "text": "Quality-checked products" } },
+        "bullet-2": { "type": "bullet", "settings": { "text": "Tracked shipping on every order" } },
+        "bullet-3": { "type": "bullet", "settings": { "text": "30-day money-back guarantee" } },
+        "button": { "type": "button", "settings": { "label": "Shop now", "link": "shopify://collections/all", "style": "solid" } }
+      },
+      "block_order": ["heading", "text", "bullet-1", "bullet-2", "bullet-3", "button"],
+      "settings": {
+        "layout": "image_left",
+        "image_ratio": "square",
+        "background": "surface",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "reviews": {
+      "type": "testimonials",
+      "disabled": true,
+      "blocks": {
+        "review-1": { "type": "testimonial", "settings": { "author": "Customer name", "rating": 5, "verified": false } },
+        "review-2": { "type": "testimonial", "settings": { "author": "Customer name", "rating": 5, "verified": false } },
+        "review-3": { "type": "testimonial", "settings": { "author": "Customer name", "rating": 5, "verified": false } }
+      },
+      "block_order": ["review-1", "review-2", "review-3"],
+      "settings": {
+        "heading": "What our customers say",
+        "background": "default",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": { "type": "question", "settings": { "question": "How long does shipping take?", "answer": "<p>Orders are processed within 1–3 business days and usually arrive within 5–10 business days. You'll get a tracking number by email as soon as your order ships.</p>" } },
+        "q2": { "type": "question", "settings": { "question": "How can I track my order?", "answer": "<p>Use the tracking link in your shipping confirmation email, or enter your tracking number on our <a href=\"/pages/track-order\">Track your order</a> page. Tracking can take 2–3 days to update after your order ships.</p>" } },
+        "q3": { "type": "question", "settings": { "question": "What is your return policy?", "answer": "<p>If you're not happy with your purchase, contact us within 30 days of delivery and we'll arrange a refund or replacement.</p>" } },
+        "q4": { "type": "question", "settings": { "question": "Which payment methods do you accept?", "answer": "<p>We accept all major credit cards and the express payment options shown at checkout. Payments are processed securely and we never see your full card details.</p>" } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4"],
+      "settings": {
+        "heading": "Frequently asked questions",
+        "open_first": false,
+        "background": "default",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Get 10% off your first order",
+        "text": "<p>Be the first to hear about new arrivals, restocks and subscriber-only deals.</p>",
+        "disclaimer": "No spam. Unsubscribe any time.",
+        "background": "surface",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": ["hero", "trust", "best-sellers", "countdown", "categories", "why-us", "reviews", "faq", "newsletter"]
+}

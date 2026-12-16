@@ -1,0 +1,45 @@
+{%- liquid
+  assign body_font_bold = settings.type_body_font | font_modify: 'weight', 'bold'
+  assign body_font_medium = settings.type_body_font | font_modify: 'weight', '+100'
+
+  case settings.button_style
+    when 'pill'
+      assign button_radius = '999px'
+    when 'square'
+      assign button_radius = '0px'
+    else
+      assign button_radius = settings.corner_radius | append: 'px'
+  endcase
+-%}
+
+{% style %}
+  {{ settings.type_header_font | font_face: font_display: 'swap' }}
+  {{ settings.type_body_font | font_face: font_display: 'swap' }}
+  {%- if body_font_bold -%}{{ body_font_bold | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- if body_font_medium -%}{{ body_font_medium | font_face: font_display: 'swap' }}{%- endif -%}
+
+  :root {
+    --font-body-family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+    --font-body-style: {{ settings.type_body_font.style }};
+    --font-body-weight: {{ settings.type_body_font.weight }};
+    --font-body-weight-medium: {{ body_font_medium.weight | default: settings.type_body_font.weight }};
+    --font-body-weight-bold: {{ body_font_bold.weight | default: 700 }};
+    --font-body-scale: {{ settings.type_body_scale | divided_by: 100.0 }};
+
+    --font-heading-family: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
+    --font-heading-style: {{ settings.type_header_font.style }};
+    --font-heading-weight: {{ settings.type_header_font.weight }};
+
+    --color-background: {{ settings.color_background }};
+    --color-foreground: {{ settings.color_foreground }};
+    --color-primary: {{ settings.color_primary }};
+    --color-primary-text: {{ settings.color_primary_text }};
+    --color-accent: {{ settings.color_accent }};
+    --color-success: {{ settings.color_success }};
+    --color-surface: {{ settings.color_surface }};
+
+    --page-width: {{ settings.page_width }}px;
+    --radius: {{ settings.corner_radius }}px;
+    --radius-button: {{ button_radius }};
+  }
+{% endstyle %}

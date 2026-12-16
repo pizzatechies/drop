@@ -1,0 +1,231 @@
+{%- liquid
+  assign menu = section.settings.menu
+  if request.page_type == 'index'
+    assign logo_tag = 'h1'
+  else
+    assign logo_tag = 'div'
+  endif
+-%}
+<header
+  class="header{% if section.settings.sticky %} header--sticky{% endif %}"
+  style="--logo-width: {{ section.settings.logo_width }}px;"
+>
+  <div class="header__inner page-width">
+    {%- if menu != blank and menu.links.size > 0 -%}
+      <header-drawer class="header__drawer">
+        <details class="menu-drawer" data-menu-drawer>
+          <summary class="icon-button menu-drawer__toggle" aria-label="{{ 'sections.header.menu' | t }}">
+            {% render 'icon', name: 'menu', size: 24 %}
+          </summary>
+          <div class="menu-drawer__panel">
+            <div class="menu-drawer__header">
+              <span class="menu-drawer__shop">{{ shop.name }}</span>
+              <button type="button" class="icon-button" data-menu-close aria-label="{{ 'accessibility.close' | t }}">
+                {% render 'icon', name: 'close', size: 24 %}
+              </button>
+            </div>
+            <nav aria-label="{{ 'sections.header.menu' | t }}">
+              <ul class="menu-drawer__list" role="list">
+                {%- for link in menu.links -%}
+                  <li>
+                    {%- if link.links != blank -%}
+                      <details class="menu-drawer__group">
+                        <summary class="menu-drawer__link">
+                          {{ link.title | escape }}
+                          {% render 'icon', name: 'chevron-down', size: 18 %}
+                        </summary>
+                        <ul class="menu-drawer__sublist" role="list">
+                          {%- for child in link.links -%}
+                            <li>
+                              <a
+                                href="{{ child.url }}"
+                                class="menu-drawer__sublink"
+                                {% if child.current %}
+                                  aria-current="page"
+                                {% endif %}
+                              >
+                                {{- child.title | escape -}}
+                              </a>
+                              {%- if child.links != blank -%}
+                                <ul class="menu-drawer__sublist menu-drawer__sublist--nested" role="list">
+                                  {%- for grandchild in child.links -%}
+                                    <li>
+                                      <a href="{{ grandchild.url }}" class="menu-drawer__sublink">{{ grandchild.title | escape }}</a>
+                                    </li>
+                                  {%- endfor -%}
+                                </ul>
+                              {%- endif -%}
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      </details>
+                    {%- else -%}
+                      <a
+                        href="{{ link.url }}"
+                        class="menu-drawer__link"
+                        {% if link.current %}
+                          aria-current="page"
+                        {% endif %}
+                      >
+                        {{- link.title | escape -}}
+                      </a>
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </nav>
+            {%- if shop.customer_accounts_enabled -%}
+              <a href="{{ routes.account_url }}" class="menu-drawer__account">
+                {% render 'icon', name: 'account', size: 20 %}
+                {{ 'sections.header.account' | t }}
+              </a>
+            {%- endif -%}
+          </div>
+        </details>
+      </header-drawer>
+    {%- endif -%}
+
+    <{{ logo_tag }} class="header__logo">
+      <a href="{{ routes.root_url }}" class="header__logo-link">
+        {%- if section.settings.logo != blank -%}
+          {%- assign logo_width_2x = section.settings.logo_width | times: 2 -%}
+          {{
+            section.settings.logo
+            | image_url: width: logo_width_2x
+            | image_tag: class: 'header__logo-image', alt: shop.name, loading: 'eager', fetchpriority: 'high'
+          }}
+        {%- else -%}
+          <span class="header__logo-text">{{ shop.name }}</span>
+        {%- endif -%}
+      </a>
+    </{{ logo_tag }}>
+
+    {%- if menu != blank -%}
+      <nav class="header__nav" aria-label="{{ 'sections.header.menu' | t }}">
+        <ul class="header__menu" role="list">
+          {%- for link in menu.links -%}
+            <li class="header__menu-item">
+              {%- if link.links != blank -%}
+                <details class="header__dropdown" data-dropdown>
+                  <summary class="header__link{% if link.child_active %} is-active{% endif %}">
+                    {{ link.title | escape }}
+                    {% render 'icon', name: 'chevron-down', size: 16 %}
+                  </summary>
+                  <ul class="header__submenu" role="list">
+                    {%- for child in link.links -%}
+                      <li>
+                        <a
+                          href="{{ child.url }}"
+                          class="header__sublink"
+                          {% if child.current %}
+                            aria-current="page"
+                          {% endif %}
+                        >
+                          {{- child.title | escape -}}
+                        </a>
+                        {%- if child.links != blank -%}
+                          <ul class="header__submenu-nested" role="list">
+                            {%- for grandchild in child.links -%}
+                              <li>
+                                <a href="{{ grandchild.url }}" class="header__sublink header__sublink--nested">{{ grandchild.title | escape }}</a>
+                              </li>
+                            {%- endfor -%}
+                          </ul>
+                        {%- endif -%}
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                </details>
+              {%- else -%}
+                <a
+                  href="{{ link.url }}"
+                  class="header__link{% if link.active %} is-active{% endif %}"
+                  {% if link.current %}
+                    aria-current="page"
+                  {% endif %}
+                >
+                  {{- link.title | escape -}}
+                </a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    <div class="header__icons">
+      <details class="header__search" data-search-toggle>
+        <summary class="icon-button" aria-label="{{ 'general.search.title' | t }}">
+          {% render 'icon', name: 'search', size: 22 %}
+        </summary>
+        <div class="header__search-panel">
+          <form action="{{ routes.search_url }}" method="get" role="search" class="search-form page-width">
+            <label for="HeaderSearch" class="visually-hidden">{{ 'general.search.title' | t }}</label>
+            <input
+              id="HeaderSearch"
+              class="search-form__input"
+              type="search"
+              name="q"
+              placeholder="{{ 'general.search.placeholder' | t }}"
+              autocomplete="off"
+            >
+            <input type="hidden" name="options[prefix]" value="last">
+            <button type="submit" class="button">{{ 'general.search.submit' | t }}</button>
+          </form>
+        </div>
+      </details>
+
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{{ routes.account_url }}" class="icon-button header__account" aria-label="{{ 'sections.header.account' | t }}">
+          {% render 'icon', name: 'account', size: 22 %}
+        </a>
+      {%- endif -%}
+
+      <a href="{{ routes.cart_url }}" class="icon-button header__cart" data-cart-toggle aria-label="{{ 'cart.title' | t }}">
+        {% render 'icon', name: 'cart', size: 22 %}
+        <span class="cart-count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>
+          {{- cart.item_count -}}
+        </span>
+      </a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Logo width",
+      "min": 60,
+      "max": 300,
+      "step": 5,
+      "unit": "px",
+      "default": 120
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky",
+      "label": "Sticky header",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

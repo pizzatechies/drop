@@ -1,0 +1,38 @@
+{%- comment -%}
+  Estimated delivery window. The dates are calculated in the shopper's browser
+  (theme.js) so they are never stale from page caching.
+
+  Uses Theme settings > Shipping & delivery, overridden per product by the
+  number metafields custom.delivery_days_min / custom.delivery_days_max.
+
+  Accepts:
+  - product: {Object} Product
+{%- endcomment -%}
+{%- liquid
+  assign days_min = settings.processing_days_min | plus: settings.shipping_days_min
+  assign days_max = settings.processing_days_max | plus: settings.shipping_days_max
+
+  if product.metafields.custom.delivery_days_min.value
+    assign days_min = product.metafields.custom.delivery_days_min.value
+  endif
+  if product.metafields.custom.delivery_days_max.value
+    assign days_max = product.metafields.custom.delivery_days_max.value
+  endif
+  if days_max < days_min
+    assign days_max = days_min
+  endif
+-%}
+<delivery-estimate
+  class="delivery-estimate"
+  data-min="{{ days_min }}"
+  data-max="{{ days_max }}"
+  data-skip-weekends="{{ settings.skip_weekends }}"
+>
+  <span class="delivery-estimate__icon">{% render 'icon', name: 'truck', size: 20 %}</span>
+  <p class="delivery-estimate__text">
+    <span data-estimate-fallback>{{ 'products.product.delivery.fallback' | t: min: days_min, max: days_max }}</span>
+    <span data-estimate-dates hidden>
+      {{- 'products.product.delivery.estimate_html' | t: from: '<strong data-estimate-from></strong>', to: '<strong data-estimate-to></strong>' -}}
+    </span>
+  </p>
+</delivery-estimate>

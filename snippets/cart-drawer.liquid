@@ -1,0 +1,62 @@
+{%- comment -%}
+  Slide-out cart. Rendered from layout/theme.liquid and re-rendered through
+  sections/cart-drawer.liquid by the Section Rendering API after cart changes.
+{%- endcomment -%}
+<cart-drawer id="CartDrawer" class="drawer drawer--right">
+  <div class="drawer__overlay" data-drawer-close></div>
+  <div
+    class="drawer__panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="CartDrawer-Title"
+    tabindex="-1"
+  >
+    <div id="CartDrawer-Inner" class="drawer__inner" data-item-count="{{ cart.item_count }}">
+      <header class="drawer__header">
+        <h2 id="CartDrawer-Title" class="drawer__title">
+          {{ 'cart.title' | t }}
+          {%- if cart.item_count > 0 %} <span class="drawer__count">({{ cart.item_count }})</span>{% endif -%}
+        </h2>
+        <button type="button" class="icon-button" data-drawer-close aria-label="{{ 'accessibility.close' | t }}">
+          {% render 'icon', name: 'close', size: 22 %}
+        </button>
+      </header>
+
+      {%- if cart.item_count > 0 -%}
+        <div class="drawer__body">
+          {% render 'free-shipping-bar' %}
+          {% render 'cart-line-items', context: 'drawer' %}
+        </div>
+
+        <footer class="drawer__footer">
+          {%- for discount_application in cart.cart_level_discount_applications -%}
+            <div class="cart-totals__row cart-totals__row--discount">
+              <span>{% render 'icon', name: 'tag', size: 14 %} {{ discount_application.title | escape }}</span>
+              <span>-{{ discount_application.total_allocated_amount | money }}</span>
+            </div>
+          {%- endfor -%}
+          <div class="cart-totals__row cart-totals__row--total">
+            <span>{{ 'cart.subtotal' | t }}</span>
+            <span>{{ cart.total_price | money_with_currency }}</span>
+          </div>
+          <p class="cart-totals__note">{{ 'cart.taxes_and_shipping' | t }}</p>
+
+          <form action="{{ routes.cart_url }}" method="post" class="drawer__checkout">
+            <button type="submit" name="checkout" class="button button--full button--large">
+              {% render 'icon', name: 'lock', size: 18 %}
+              {{ 'cart.checkout' | t }}
+            </button>
+          </form>
+          <a href="{{ routes.cart_url }}" class="drawer__view-cart link">{{ 'cart.view_cart' | t }}</a>
+          {% render 'payment-icons' %}
+        </footer>
+      {%- else -%}
+        <div class="drawer__empty">
+          {% render 'icon', name: 'cart', size: 48 %}
+          <p class="h3">{{ 'cart.empty' | t }}</p>
+          <a href="{{ routes.all_products_collection_url }}" class="button">{{ 'cart.continue_shopping' | t }}</a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</cart-drawer>

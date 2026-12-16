@@ -1,0 +1,62 @@
+<section class="section main-search" style="--pt: 32px; --pb: 64px;">
+  <div class="page-width">
+    <h1 class="h1 page-title">{{ 'general.search.title' | t }}</h1>
+
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-form search-form--page">
+      <label for="SearchPage" class="visually-hidden">{{ 'general.search.title' | t }}</label>
+      <input
+        id="SearchPage"
+        class="search-form__input"
+        type="search"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="{{ 'general.search.placeholder' | t }}"
+      >
+      <input type="hidden" name="options[prefix]" value="last">
+      <button type="submit" class="button">{{ 'general.search.submit' | t }}</button>
+    </form>
+
+    {%- if search.performed -%}
+      {%- paginate search.results by 24 -%}
+        {%- if search.filters.size > 0 -%}
+          {% render 'facets', results: search, url: routes.search_url, terms: search.terms, count: search.results_count %}
+        {%- else -%}
+          <p class="facets__count" role="status">{{ 'general.search.results_count' | t: count: search.results_count, terms: search.terms }}</p>
+        {%- endif -%}
+
+        {%- if search.results_count > 0 -%}
+          <ul class="product-grid product-grid--4" role="list">
+            {%- for item in search.results -%}
+              <li class="product-grid__item">
+                {%- if item.object_type == 'product' -%}
+                  {% render 'product-card', product: item %}
+                {%- else -%}
+                  <a href="{{ item.url }}" class="search-result">
+                    <span class="badge badge--muted">{{ item.object_type | capitalize }}</span>
+                    <h3 class="search-result__title">{{ item.title | escape }}</h3>
+                    <p class="search-result__excerpt">{{ item.content | strip_html | truncatewords: 24 }}</p>
+                  </a>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+          {% render 'pagination', paginate: paginate %}
+        {%- else -%}
+          <div class="empty-state">
+            <p>{{ 'general.search.no_results' | t: terms: search.terms }}</p>
+            <a href="{{ routes.all_products_collection_url }}" class="button button--outline">{{ 'cart.continue_shopping' | t }}</a>
+          </div>
+        {%- endif -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Search results",
+  "tag": "div",
+  "class": "section-main-search",
+  "settings": []
+}
+{% endschema %}

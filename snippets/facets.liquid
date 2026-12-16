@@ -1,0 +1,173 @@
+{%- comment -%}
+  Storefront filters and sorting for collections and search.
+  Filters are configured with the Shopify Search & Discovery app.
+
+  Accepts:
+  - results: {Object} collection or search
+  - url: {String} Form action
+  - terms: {String} Search terms (search only)
+  - count: {Number} Number of results
+{%- endcomment -%}
+{%- liquid
+  assign sort_by = results.sort_by | default: results.default_sort_by
+  assign clear_url = url | append: '?sort_by=' | append: sort_by
+  if terms
+    assign encoded_terms = terms | url_encode
+    assign clear_url = clear_url | append: '&type=product&q=' | append: encoded_terms
+  endif
+
+  assign has_active = false
+  for filter in results.filters
+    if filter.active_values.size > 0
+      assign has_active = true
+    elsif filter.type == 'price_range'
+      if filter.min_value.value != null or filter.max_value.value != null
+        assign has_active = true
+      endif
+    endif
+  endfor
+-%}
+<facet-form class="facets">
+  <form action="{{ url }}" method="get" class="facets__form" data-facet-form>
+    {%- if terms -%}
+      <input type="hidden" name="q" value="{{ terms | escape }}">
+      <input type="hidden" name="type" value="product">
+      <input type="hidden" name="options[prefix]" value="last">
+    {%- endif -%}
+
+    <div class="facets__bar">
+      <div class="facets__filters">
+        {%- for filter in results.filters -%}
+          <details class="facet" data-facet>
+            <summary class="facet__summary">
+              <span>
+                {{- filter.label | escape -}}
+                {%- if filter.active_values.size > 0 %} ({{ filter.active_values.size }}){% endif -%}
+              </span>
+              {% render 'icon', name: 'chevron-down', size: 16 %}
+            </summary>
+            <div class="facet__panel">
+              {%- case filter.type -%}
+                {%- when 'boolean', 'list' -%}
+                  <ul class="facet__list" role="list">
+                    {%- for value in filter.values -%}
+                      {%- liquid
+                        assign disabled = false
+                        if value.count == 0 and value.active == false
+                          assign disabled = true
+                        endif
+                      -%}
+                      <li>
+                        <label class="facet__option{% if disabled %} is-disabled{% endif %}">
+                          <input
+                            type="checkbox"
+                            name="{{ value.param_name }}"
+                            value="{{ value.value }}"
+                            {% if value.active %}
+                              checked
+                            {% endif %}
+                            {% if disabled %}
+                              disabled
+                            {% endif %}
+                          >
+                          <span>{{ value.label | escape }}</span>
+                          <span class="facet__count">({{ value.count }})</span>
+                        </label>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+
+                {%- when 'price_range' -%}
+                  {%- assign range_max = filter.range_max | money_without_currency | replace: ',', '' -%}
+                  <div class="facet__price">
+                    <label class="field">
+                      <span class="field__label">{{ 'collections.filters.from' | t }} ({{ cart.currency.symbol }})</span>
+                      <input
+                        class="field__input"
+                        type="number"
+                        name="{{ filter.min_value.param_name }}"
+                        {% if filter.min_value.value %}
+                          value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"
+                        {% endif %}
+                        placeholder="0"
+                        min="0"
+                        max="{{ range_max }}"
+                        step="any"
+                      >
+                    </label>
+                    <label class="field">
+                      <span class="field__label">{{ 'collections.filters.to' | t }} ({{ cart.currency.symbol }})</span>
+                      <input
+                        class="field__input"
+                        type="number"
+                        name="{{ filter.max_value.param_name }}"
+                        {% if filter.max_value.value %}
+                          value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"
+                        {% endif %}
+                        placeholder="{{ range_max }}"
+                        min="0"
+                        max="{{ range_max }}"
+                        step="any"
+                      >
+                    </label>
+                  </div>
+              {%- endcase -%}
+              <button type="submit" class="button button--small facet__apply">{{ 'collections.filters.apply' | t }}</button>
+            </div>
+          </details>
+        {%- endfor -%}
+      </div>
+
+      <div class="facets__sort">
+        <label for="SortBy" class="facets__sort-label">{{ 'collections.sorting.title' | t }}</label>
+        <div class="select">
+          <select name="sort_by" id="SortBy" class="select__input">
+            {%- for option in results.sort_options -%}
+              <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>
+                {{- option.name | escape -}}
+              </option>
+            {%- endfor -%}
+          </select>
+          {% render 'icon', name: 'chevron-down', size: 16 %}
+        </div>
+        <noscript>
+          <button type="submit" class="button button--small">{{ 'collections.sorting.apply' | t }}</button>
+        </noscript>
+      </div>
+    </div>
+
+    <div class="facets__status">
+      <p class="facets__count" role="status">{{ 'collections.product_count' | t: count: count }}</p>
+
+      {%- if has_active -%}
+        <ul class="active-facets" role="list">
+          {%- for filter in results.filters -%}
+            {%- for value in filter.active_values -%}
+              <li>
+                <a href="{{ value.url_to_remove }}" class="pill">
+                  {{ filter.label | escape }}: {{ value.label | escape }}
+                  {% render 'icon', name: 'close', size: 14 %}
+                  <span class="visually-hidden">{{ 'collections.filters.remove' | t }}</span>
+                </a>
+              </li>
+            {%- endfor -%}
+            {%- if filter.type == 'price_range' -%}
+              {%- if filter.min_value.value != null or filter.max_value.value != null -%}
+                <li>
+                  <a href="{{ filter.url_to_remove }}" class="pill">
+                    {{- filter.min_value.value | default: 0 | money }} &ndash; {{ filter.max_value.value | default: filter.range_max | money -}}
+                    {% render 'icon', name: 'close', size: 14 %}
+                    <span class="visually-hidden">{{ 'collections.filters.remove' | t }}</span>
+                  </a>
+                </li>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+          <li>
+            <a href="{{ clear_url }}" class="link active-facets__clear">{{ 'collections.filters.clear_all' | t }}</a>
+          </li>
+        </ul>
+      {%- endif -%}
+    </div>
+  </form>
+</facet-form>

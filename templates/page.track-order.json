@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "tracking": {
+      "type": "order-tracking",
+      "settings": {
+        "heading": "Track your order",
+        "text": "<p>Enter the tracking number from your shipping confirmation email to see where your package is.</p>",
+        "show_form": true,
+        "help_text": "<p>Tracking can take 2–3 business days to update after your order ships. Can't find your tracking number? <a href=\"/pages/contact\">Contact us</a> with your order number.</p>",
+        "padding_top": 48,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": ["tracking"]
+}

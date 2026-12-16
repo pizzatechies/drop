@@ -1,0 +1,10 @@
+{%- if shop.enabled_payment_types.size > 0 -%}
+  <ul class="payment-icons" role="list">
+    <li class="visually-hidden">{{ 'general.payment.methods' | t }}</li>
+    {%- for type in shop.enabled_payment_types -%}
+      <li class="payment-icons__item">
+        {{ type | payment_type_svg_tag: class: 'payment-icon' }}
+      </li>
+    {%- endfor -%}
+  </ul>
+{%- endif -%}
